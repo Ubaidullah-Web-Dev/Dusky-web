@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Dusky | Premium Hyprland Desktop Environment",
+    "description": "A highly customized, ultra-optimized Arch Linux desktop environment powered by Hyprland, modular Lua configurations, Matugen dynamic theming, and local GPU AI integrations.",
+    "keywords": ["hyprland", "rice", "wayland", "linux theme", "arch linux", "dotfiles", "waybar", "matugen", "uwsm", "local-ai"]
+  },
+  "brand": {
+    "name": "Dusky",
+    "version": "v4.0",
+    "license": "GNU LGPL / BSD 3-Clause",
+    "updatedAt": "2026-05-30",
+    "gitHubUrl": "https://github.com/dusklinux/dusky"
+  },
+  "navigation": [
+    { "id": "overview", "label": "Overview" },
+    { "id": "downloads", "label": "Downloads & ISO" },
+    { "id": "features", "label": "Features" },
+    { "id": "configs", "label": "Config Breakdown" },
+    { "id": "userscripts", "label": "Scripts & Bindings" },
+    { "id": "showcase", "label": "Showcase" },
+    { "id": "installation", "label": "Installation" }
+  ],
+  "overview": {
+    "title": "Dusky Desktop Environment",
+    "subtitle": "High-Performance. Dark Mode. Seamlessly Integrated.",
+    "description": "Dusky is a premium Hyprland desktop environment, built with a modern modular Lua configuration system. Leveraging the dynamic palette capabilities of Matugen and the process supervision of UWSM, Dusky offers unmatched performance, aesthetic cohesiveness, and local AI capabilities.",
+    "quickStats": [
+      { "label": "Active WM", "value": "Hyprland v0.55.2" },
+      { "label": "Config Format", "value": "Modular Lua (hyprland.lua)" },
+      { "label": "Dynamic Theming", "value": "Matugen Engine v4.1.0" },
+      { "label": "Session Manager", "value": "UWSM Managed" }
+    ],
+    "sidebarSpecs": {
+      "licenseText": "Dusky is free software with open source. The configs are licensed under BSD-3, and pre-bundled custom scripts are licensed under GNU LGPL.",
+      "commercialUse": "You can use Dusky on any computer, including in a commercial organization. No registration or payment is required.",
+      "changelog": [
+        { "version": "v4.0", "date": "2026-05-30", "details": "Migrated Hyprland configuration to modular Lua format. Upgraded Matugen to v4.1.0 with automatic template-based GTK/QT sync. Integrated local AI features (Kokoro TTS, Parakeet STT, Ollama terminal chat). Implemented UWSM-managed session startup and 20 hot-swappable Waybar layouts." },
+        { "version": "v3.8", "date": "2026-04-15", "details": "Added smart window splitting, custom clipboard history with persistent SQLite backend, and screenshot annotator." },
+        { "version": "v3.5", "date": "2026-02-10", "details": "Initial release of keybindings optimizer, multi-monitor scaling manager, and power saving profiles." }
+      ]
+    }
+  },
+  "downloads": {
+    "title": "Download Configurations & Pre-configured ISOs",
+    "description": "Get started by downloading the custom configuration package or burning a pre-compiled Dusky installation ISO.",
+    "configTables": [
+      {
+        "tableName": "Dusky Config Packages (Dotfiles)",
+        "headers": ["Target/Release", "Type", "Details", "Size", "Link"],
+        "items": [
+          {
+            "release": "Dusky Core Configs v4.0",
+            "type": "tar.gz",
+            "details": "Full .config / userscripts bundle",
+            "size": "1.8 MB",
+            "url": "https://github.com/dusklinux/dusky/archive/refs/tags/v4.0.tar.gz"
+          },
+          {
+            "release": "Dusky Custom Themes Bundle v4.0",
+            "type": "zip",
+            "details": "GTK/QT, fonts & wallpaper packs",
+            "size": "45 MB",
+            "url": "#"
+          }
+        ]
+      },
+      {
+        "tableName": "Pre-configured Live Installer ISOs",
+        "headers": ["Build Version", "Format", "Architecture", "Checksum (SHA-256)", "Size", "Download"],
+        "items": [
+          {
+            "release": "Dusky-Arch-Live-v4.0",
+            "type": "ISO Image",
+            "details": "x86_64",
+            "checksum": "8d39f72b9a910ecde56784d1bc92eef838db10a99c9c8e223d7a8d8e8f81f1d1",
+            "size": "2.4 GB",
+            "url": "#"
+          },
+          {
+            "release": "Dusky-Arch-Live-v3.8 (LTS)",
+            "type": "ISO Image",
+            "details": "x86_64",
+            "checksum": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": "2.3 GB",
+            "url": "#"
+          }
+        ]
+      }
+    ]
+  },
+  "features": {
+    "title": "Why choose Dusky?",
+    "description": "Engineered for speed, minimalism, and gorgeous desktop layouts. Here is what makes Dusky stand out.",
+    "items": [
+      {
+        "icon": "Cpu",
+        "title": "Modular Lua Configuration",
+        "description": "Hyprland configs written completely in Lua format (hyprland.lua), offering isolated sub-modules, safe require scoping, and dynamic hotkey re-binding."
+      },
+      {
+        "icon": "Palette",
+        "title": "Matugen Dynamic Theming",
+        "description": "Matugen v4.1.0 generates and sets Material-based accent and container colors dynamically when you change wallpaper. Updates borders, notifications, GTK, QT, and Firefox CSS."
+      },
+      {
+        "icon": "Layers",
+        "title": "20 Waybar Configurations",
+        "description": "A rich library of 20 distinct waybar layouts (notch, bubble, minimalist, modern vertical, reminiscent) hot-swappable dynamically via the custom dusky_waybars.sh switcher script."
+      },
+      {
+        "icon": "Sliders",
+        "title": "UWSM Session Management",
+        "description": "Strict environment variables and systemd scope management through Universal Wayland Session Manager (UWSM) for fast launches and robust daemons."
+      },
+      {
+        "icon": "Zap",
+        "title": "Local AI Suite (GPU)",
+        "description": "Run high-fidelity Kokoro Text-to-Speech (TTS), NVIDIA Parakeet Speech-to-Text (STT), and local Ollama LLMs directly on your GPU offline."
+      },
+      {
+        "icon": "Shield",
+        "title": "Custom System Overlays",
+        "description": "Dusky Control Center, QuickPanel, and Glance overlays communicate via D-Bus for instantaneous performance stat visualizations and quick settings toggles."
+      }
+    ]
+  },
+  "configs": {
+    "title": "Local Config Analysis & Highlights",
+    "description": "Explore the structural contents of the Dusky environment. Click on a category to expand details.",
+    "categories": [
+      {
+        "id": "hyprland",
+        "title": "Window Manager Setup (hyprland.lua)",
+        "summary": "Core Lua configs, appearance variables, and window rules.",
+        "icon": "Monitor",
+        "details": [
+          { "key": "Config Entry", "value": "hyprland.lua (imports 11 modular config scripts)" },
+          { "key": "General Layout", "value": "Dwindle tiling layout with smart borders enabled" },
+          { "key": "Decorations", "value": "Kawase blur (size 6, passes 3), inactive/active opacity 0.85" },
+          { "key": "Shadows & Glow", "value": "Drop shadows enabled (range 6, color rgba(1a1a1aee))" },
+          { "key": "Rules", "value": "Dedicated rules for single tiled window and magic scratchpad (special:magic)" }
+        ]
+      },
+      {
+        "id": "waybar",
+        "title": "Status Bar Styling (Waybar)",
+        "summary": "Glassmorphic widget system and dynamic CSS layouts.",
+        "icon": "Layers",
+        "details": [
+          { "key": "Config Count", "value": "20 hot-swappable styles (horizontal/vertical, compact, retro, boxy)" },
+          { "key": "Glass Style", "value": "Backdrop-filter blur: 15px, background: rgba(18, 18, 24, 0.45)" },
+          { "key": "Custom Modules", "value": "Weather.py, cava audio visualizer, keyboard layout, pacman update counter" },
+          { "key": "Control Script", "value": "dusky_waybars.sh handles toggling layouts instantly" }
+        ]
+      },
+      {
+        "id": "theming",
+        "title": "Theming & Fonts (GTK, QT, Typography)",
+        "summary": "Unified dark palette and clean professional fonts.",
+        "icon": "Palette",
+        "details": [
+          { "key": "Color Palette", "value": "Material Design HSL colors generated by Matugen v4.1.0" },
+          { "key": "Active Accent", "value": "Primary and Secondary color variables mapped to Hyprland borders" },
+          { "key": "UI Font", "value": "Outfit Sans (UI labels), JetBrainsMono Nerd Font (Terminal & Monospace)" },
+          { "key": "Browser Style", "value": "Matugenfox automated template for Firefox sync" }
+        ]
+      },
+      {
+        "id": "aisuite",
+        "title": "Offline AI & Voice Suites",
+        "summary": "Local GPU-accelerated machine learning integrations.",
+        "icon": "Zap",
+        "details": [
+          { "key": "Text-To-Speech", "value": "Kokoro TTS GPU reader for screen selection (SUPER+O)" },
+          { "key": "Speech-To-Text", "value": "NVIDIA Parakeet STT typing directly to active window (SUPER+I)" },
+          { "key": "Local Chatbot", "value": "Ollama interactive chat popup inside terminal wrapper (SUPER+ALT+O)" },
+          { "key": "Audio Recognition", "value": "Music Recognition / Shazam local script (SUPER+ALT+M)" }
+        ]
+      },
+      {
+        "id": "performance",
+        "title": "Performance Tuning & Tweaks",
+        "summary": "System-level latency controls and power-saving profiles.",
+        "icon": "Cpu",
+        "details": [
+          { "key": "Session Manager", "value": "UWSM (Universal Wayland Session Manager) running services" },
+          { "key": "Game Mode", "value": "Passthrough submap binding disables hotkeys for zero-latency input (ALT+6)" },
+          { "key": "Clipboard", "value": "sqlite-backed cliphist with terminal_clipboard.sh popup TUI" },
+          { "key": "Utility Helpers", "value": "Wayclick keyboard soundpack toggle and OSD keypress tracker" }
+        ]
+      }
+    ]
+  },
+  "userscripts": {
+    "title": "Custom Userscripts & Keybindings",
+    "description": "Pre-installed scripts in `~/user_scripts` that automate common operations, paired with standard hotkeys.",
+    "scripts": [
+      {
+        "name": "theme_ctl.sh next",
+        "path": "~/user_scripts/theme_matugen/theme_ctl.sh",
+        "shortcut": "SUPER + '",
+        "purpose": "Cycles to the next wallpaper and triggers Matugen color regeneration across all components.",
+        "snippet": "theme_ctl.sh next"
+      },
+      {
+        "name": "terminal_clipboard.sh",
+        "path": "~/user_scripts/clipboard/terminal_clipboard.sh",
+        "shortcut": "SUPER + V",
+        "purpose": "Launches a terminal popup listing clipboard history with sqlite backend using cliphist.",
+        "snippet": "foot --app-id=terminal_clipboard.sh terminal_clipboard.sh"
+      },
+      {
+        "name": "dusky_screenshot.sh",
+        "path": "~/user_scripts/images/dusky_screenshot.sh",
+        "shortcut": "SUPER + S",
+        "purpose": "Takes regional screen capture with optional freeze, and supports quick annotation.",
+        "snippet": "dusky_screenshot.sh --region --freeze --no-notify"
+      },
+      {
+        "name": "dusky_kokoro/trigger.sh",
+        "path": "~/user_scripts/tts_stt/dusky_kokoro/trigger.sh",
+        "shortcut": "SUPER + O",
+        "purpose": "Offline high-fidelity TTS screen text reader utilizing a local Kokoro model running on GPU.",
+        "snippet": "tts_stt/dusky_kokoro/trigger.sh"
+      },
+      {
+        "name": "dusky_parakeet/trigger.sh",
+        "path": "~/user_scripts/tts_stt/dusky_parakeet/trigger.sh",
+        "shortcut": "SUPER + I",
+        "purpose": "Offline STT transcriber typing screen-recorded speech directly into active window.",
+        "snippet": "tts_stt/dusky_parakeet/trigger.sh"
+      },
+      {
+        "name": "dusky_waybars.sh",
+        "path": "~/user_scripts/waybar/dusky_waybars.sh",
+        "shortcut": "SUPER + ALT + W",
+        "purpose": "Cycles and hot-swaps through the 20 distinct waybar layouts on the fly.",
+        "snippet": "dusky_waybars.sh --toggle"
+      }
+    ],
+    "keybindings": [
+      { "keys": "ALT + SPACE", "action": "Launch Application Menu (Rofi)" },
+      { "keys": "SUPER + SPACE", "action": "Dusky Control Center (System Menu)" },
+      { "keys": "ALT + V", "action": "Dusky QuickPanel overlay" },
+      { "keys": "SUPER + V", "action": "Clipboard History TUI (foot)" },
+      { "keys": "SUPER + S", "action": "Interactive Region Screenshot" },
+      { "keys": "SUPER + O", "action": "Text-To-Speech (Kokoro GPU)" },
+      { "keys": "SUPER + I", "action": "Speech-To-Text (Parakeet GPU)" },
+      { "keys": "SUPER + ALT + W", "action": "Swap Waybar Configurations (20 Styles)" },
+      { "keys": "ALT + 6", "action": "Toggle Game Mode (Disable Keybindings)" },
+      { "keys": "SUPER + ALT + S", "action": "Shader Menu (Vibrant, Blue-light filter, etc.)" },
+      { "keys": "SUPER + ALT + O", "action": "Ollama AI Local Chat (Kitty/Foot Terminal)" },
+      { "keys": "SUPER + Z", "action": "Toggle Floating Scratchpad (Spotify/Discord)" }
+    ]
+  },
+  "showcase": {
+    "title": "Visual Showcase & Gallery",
+    "description": "Take a look at Dusky in action. Minimalist layouts, tiled windows, clean terminal paddings, and the custom Waybar.",
+    "gallery": [
+      {
+        "title": "Clean Workspace Layout",
+        "description": "Idle desktop demonstrating outfit font rendering, standard wallpaper integration, and glassmorphic Waybar layout.",
+        "tag": "Desktop",
+        "placeholderText": "Desktop Rice Showcase (Tokyo Night theme, Outfitted fonts, Waybar bar at top, clean background, glowing corners)"
+      },
+      {
+        "title": "Tiled Development Windows",
+        "description": "Arch Linux Terminal running Neovim, Neofetch, and system monitor showing low memory footprint.",
+        "tag": "Terminal / Neovim",
+        "placeholderText": "Neovim & Terminal Rice Showcase (Fira Code font, tmux splits, customized shell prompts, 450MB RAM idle)"
+      },
+      {
+        "title": "Lightwright Calibration Control",
+        "description": "Visualizing the hardware calibration slider panel syncing peripheral light strips with the screen theme.",
+        "tag": "Lightwright GUI",
+        "placeholderText": "Lightwright GUI Rice Showcase (Interactive slider controls, dynamic color circles, active RGB color code display)"
+      }
+    ]
+  },
+  "installation": {
+    "title": "Installation Wizard",
+    "description": "Choose between setting up with our pre-built live ISO installer or deploying the configurations manually on an existing Arch system.",
+    "tabs": [
+      {
+        "id": "iso-install",
+        "name": "ISO Installer (Recommended)",
+        "steps": [
+          {
+            "step": "1",
+            "title": "Download the Dusky ISO",
+            "description": "Go to the Downloads & ISO tab, find the latest Arch Live release, and download the ISO image.",
+            "command": "wget -O Dusky-Arch-Live-v4.0.iso https://github.com/dusklinux/dusky/releases/download/v4.0/Dusky-Arch-Live-v4.0.iso"
+          },
+          {
+            "step": "2",
+            "title": "Flash your USB drive",
+            "description": "Write the ISO file onto a flash drive (at least 4GB) using dd or a tool like Rufus/Etcher.",
+            "command": "sudo dd bs=4M if=Dusky-Arch-Live-v4.0.iso of=/dev/sdX status=progress && sync"
+          },
+          {
+            "step": "3",
+            "title": "Boot and Install",
+            "description": "Boot into your UEFI bios, select the USB drive, and choose the automatic 'Install Dusky Desktop' on the live prompt.",
+            "command": "./dusk_personal_ORCHESTRA.sh --install"
+          }
+        ]
+      },
+      {
+        "id": "manual-install",
+        "name": "Manual Setup (Arch Linux)",
+        "steps": [
+          {
+            "step": "1",
+            "title": "Clone the repository",
+            "description": "Clone the official Dusky dotfiles repository to your local user directory.",
+            "command": "git clone https://github.com/dusklinux/dusky.git ~/dusky"
+          },
+          {
+            "step": "2",
+            "title": "Run the installer helper",
+            "description": "Run the setup script which installs dependencies (Hyprland, Waybar, grim, slurp) and links config paths.",
+            "command": "cd ~/dusky && chmod +x deploy_dotfiles.sh && ./deploy_dotfiles.sh"
+          },
+          {
+            "step": "3",
+            "title": "Reload your session",
+            "description": "Launch the window manager using UWSM.",
+            "command": "uwsm start hyprland-uwsm.desktop"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2026 Dusky Project. Built by Linux desktop enthusiasts.",
+    "subText": "Dusky is not affiliated with Arch Linux, Hyprland, or 7-Zip. Code is open source."
+  }
+}

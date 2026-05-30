@@ -1,65 +1,100 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState } from "react";
+import data from "@/data/data.json";
+import { Sidebar } from "@/components/Sidebar";
+import { OverviewTab } from "@/components/tabs/OverviewTab";
+import { DownloadsTab } from "@/components/tabs/DownloadsTab";
+import { FeaturesTab } from "@/components/tabs/FeaturesTab";
+import { ConfigsTab } from "@/components/tabs/ConfigsTab";
+import { UserscriptsTab } from "@/components/tabs/UserscriptsTab";
+import { ShowcaseTab } from "@/components/tabs/ShowcaseTab";
+import { InstallationTab } from "@/components/tabs/InstallationTab";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<string>("overview");
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "overview":
+        return <OverviewTab data={data} setActiveTab={setActiveTab} />;
+      case "downloads":
+        return <DownloadsTab data={data} />;
+      case "features":
+        return <FeaturesTab data={data} />;
+      case "configs":
+        return <ConfigsTab data={data} />;
+      case "userscripts":
+        return <UserscriptsTab data={data} />;
+      case "showcase":
+        return <ShowcaseTab data={data} />;
+      case "installation":
+        return <InstallationTab data={data} />;
+      default:
+        return <OverviewTab data={data} setActiveTab={setActiveTab} />;
+    }
+  };
+
+  const changelog = data.overview?.sidebarSpecs?.changelog || [];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#0d0d0f] text-[#c9d1d9]">
+      {/* Left Navigation Sidebar */}
+      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} data={data} />
+
+      {/* Main Container Area */}
+      <div className="flex-1 md:ml-64 flex flex-row justify-between min-w-0">
+        {/* Middle Main Content Column */}
+        <main className="flex-1 max-w-4xl px-4 py-6 md:px-10 md:py-10 flex flex-col justify-between">
+          <div className="w-full">
+            {renderTabContent()}
+          </div>
+          
+          <div className="w-full mt-12 pt-4 border-t border-neutral-900">
+            <Footer data={data} />
+          </div>
+        </main>
+
+        {/* Right Sidebar: Release Changelog boxes in 7-zip theme */}
+        <aside className="hidden lg:block w-72 shrink-0 py-10 pr-6 space-y-4 select-none">
+          {changelog.map((log, idx) => (
+            <div key={idx} className="border border-[#4d2929] bg-[#140f11]">
+              <div className="bg-[#382025] border-b border-[#4d2929] px-3 py-1.5 flex justify-between items-center text-xs font-mono font-bold text-[#f4d5d9]">
+                <span>Dusky {log.version}</span>
+                <span>{log.date}</span>
+              </div>
+              <div className="p-3 text-[11px] font-mono text-neutral-400 leading-relaxed">
+                {log.details}
+              </div>
+            </div>
+          ))}
+          
+          {/* Quick links box */}
+          <div className="border border-[#21262d] bg-[#111113]">
+            <div className="bg-[#1f242c] border-b border-[#21262d] px-3 py-1.5 text-xs font-mono font-bold text-[#c9d1d9]">
+              Dusky Quick Links
+            </div>
+            <div className="p-3 text-[11px] font-mono space-y-2">
+              <div>
+                <a href={data.brand.gitHubUrl} className="retro-link" target="_blank" rel="noopener noreferrer">
+                  GitHub Repository
+                </a>
+              </div>
+              <div>
+                <button onClick={() => setActiveTab("downloads")} className="retro-link text-left">
+                  Config Downloads
+                </button>
+              </div>
+              <div>
+                <button onClick={() => setActiveTab("installation")} className="retro-link text-left">
+                  Setup Instructions
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }
