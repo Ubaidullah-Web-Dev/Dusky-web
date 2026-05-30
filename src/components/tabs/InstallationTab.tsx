@@ -24,7 +24,7 @@ export const InstallationTab: React.FC<InstallationTabProps> = ({ data }) => {
     <div className="space-y-8 font-mono text-xs md:text-sm animate-fadeIn">
       {/* Intro Header */}
       <div className="border-b border-neutral-800 pb-4 mb-6">
-        <h2 className="text-2xl font-bold font-sans text-white">
+        <h2 className="text-xl sm:text-2xl font-bold font-sans text-white">
           {installation.title}
         </h2>
         <p className="text-neutral-400 text-xs mt-1 leading-relaxed">
@@ -33,14 +33,14 @@ export const InstallationTab: React.FC<InstallationTabProps> = ({ data }) => {
       </div>
 
       {/* Toggle selector tabs (Styled exactly like flat tab bars) */}
-      <div className="flex border-b border-[#21262d] gap-1">
+      <div className="flex flex-wrap border-b border-[#21262d] gap-1">
         {installTabs.map((tab: InstallTab) => {
           const isActive = tab.id === activeSubTab;
           return (
             <button
               key={tab.id}
               onClick={() => setActiveSubTab(tab.id)}
-              className={`px-4 py-1.5 text-xs font-mono font-bold border-t border-x cursor-pointer ${
+              className={`px-2 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono font-bold border-t border-x cursor-pointer ${
                 isActive
                   ? "bg-[#0d0d0f] border-[#21262d] text-white -mb-[1px]"
                   : "bg-[#141416] border-transparent text-[#58a6ff] hover:underline"
@@ -73,8 +73,9 @@ export const InstallationTab: React.FC<InstallationTabProps> = ({ data }) => {
             {step.command && (
               <div className="border border-neutral-800 bg-[#111113] max-w-3xl">
                 {/* Header */}
-                <div className="px-3 py-1 bg-[#1a1a1f] border-b border-neutral-800 flex justify-between items-center text-[10px]">
-                  <span className="text-neutral-500 font-mono">Console Command Interface:</span>
+                <div className="px-3 py-1 bg-[#1a1a1f] border-b border-neutral-800 flex justify-between items-center gap-2 text-[10px]">
+                  <span className="text-neutral-500 font-mono hidden sm:inline">Console Command Interface:</span>
+                  <span className="text-neutral-500 font-mono sm:hidden">Command:</span>
                   <button
                     onClick={() => handleCopyCommand(step.command, idx)}
                     className="text-[#58a6ff] hover:underline cursor-pointer font-bold font-mono"
@@ -83,9 +84,8 @@ export const InstallationTab: React.FC<InstallationTabProps> = ({ data }) => {
                   </button>
                 </div>
                 {/* Snippet body */}
-                <div className="p-3 bg-black font-mono text-xs text-neutral-350 select-all overflow-x-auto whitespace-nowrap">
-                  <span className="text-neutral-600 mr-2">$</span>
-                  {step.command}
+                <div className="p-3 bg-black font-mono text-xs text-neutral-350 select-all overflow-x-auto code-block">
+                  <span className="text-neutral-600 mr-2">$</span>{step.command}
                 </div>
               </div>
             )}

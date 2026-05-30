@@ -13,7 +13,7 @@ export const ShowcaseTab: React.FC<ShowcaseTabProps> = ({ data }) => {
     <div className="space-y-8 font-mono text-xs md:text-sm animate-fadeIn">
       {/* Intro Header */}
       <div className="border-b border-neutral-800 pb-4 mb-6">
-        <h2 className="text-2xl font-bold font-sans text-white">
+        <h2 className="text-xl sm:text-2xl font-bold font-sans text-white">
           {showcase.title}
         </h2>
         <p className="text-neutral-400 text-xs mt-1 leading-relaxed">
@@ -26,7 +26,7 @@ export const ShowcaseTab: React.FC<ShowcaseTabProps> = ({ data }) => {
         {gallery.map((item: GalleryItem, idx: number) => (
           <div 
             key={idx} 
-            className="border border-neutral-800 bg-[#111113] p-4 space-y-3 flex flex-col justify-between"
+            className="border border-neutral-800 bg-[#111113] p-3 sm:p-4 space-y-3 flex flex-col justify-between"
           >
             <div className="space-y-2">
               <div className="flex justify-between items-start border-b border-neutral-900 pb-2">

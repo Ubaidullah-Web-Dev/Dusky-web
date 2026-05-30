@@ -20,7 +20,7 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({ data }) => {
     <div className="space-y-8 font-mono text-xs md:text-sm animate-fadeIn">
       {/* Intro Header */}
       <div className="border-b border-neutral-800 pb-4 mb-6">
-        <h2 className="text-2xl font-bold font-sans text-white">
+        <h2 className="text-xl sm:text-2xl font-bold font-sans text-white">
           {downloads.title}
         </h2>
         <p className="text-neutral-400 text-xs mt-1 leading-relaxed">
@@ -38,8 +38,8 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({ data }) => {
               {table.tableName}:
             </h3>
 
-            <div className="overflow-x-auto">
-              <table className="plain-table">
+            <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+              <table className="plain-table responsive-table">
                 <thead>
                   <tr>
                     {table.headers.map((header: string, idx: number) => (
@@ -51,25 +51,25 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({ data }) => {
                   {table.items.map((item, itemIdx: number) => (
                     <tr key={itemIdx}>
                       {/* Release Name */}
-                      <td className="font-semibold text-neutral-300">
+                      <td data-label="Release" className="font-semibold text-neutral-300">
                         {item.release}
                       </td>
 
                       {/* Format/Type */}
-                      <td className="text-neutral-400">
+                      <td data-label="Type" className="text-neutral-400">
                         {item.type}
                       </td>
 
                       {/* Details */}
-                      <td className="text-neutral-300">
+                      <td data-label="Details" className="text-neutral-300">
                         {item.details}
                       </td>
 
                       {/* Optional Checksum for ISOs */}
                       {isIsoTable && (
-                        <td className="max-w-[150px]">
-                          <div className="flex items-center gap-1.5 justify-between">
-                            <span className="truncate text-neutral-500 font-mono text-[10px]" title={item.checksum}>
+                        <td data-label="Checksum">
+                          <div className="flex items-center gap-1.5 justify-between flex-wrap">
+                            <span className="text-neutral-500 font-mono text-[10px] break-all" title={item.checksum}>
                               {item.checksum}
                             </span>
                             <button
@@ -84,12 +84,12 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({ data }) => {
                       )}
 
                       {/* Size */}
-                      <td className="text-neutral-300">
+                      <td data-label="Size" className="text-neutral-300">
                         {item.size}
                       </td>
 
                       {/* Link */}
-                      <td>
+                      <td data-label="Link">
                         <a 
                           href={item.url}
                           className="retro-link font-bold text-[11px]"
@@ -107,7 +107,7 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({ data }) => {
       })}
 
       {/* Verification Instructions */}
-      <div className="border border-neutral-800 p-4 space-y-2 bg-[#111113]">
+      <div className="border border-neutral-800 p-3 sm:p-4 space-y-2 bg-[#111113]">
         <h4 className="text-xs font-bold text-white font-sans">
           Verifying Download Integrity:
         </h4>
@@ -115,7 +115,7 @@ export const DownloadsTab: React.FC<DownloadsTabProps> = ({ data }) => {
           It is recommended to verify the checksum of the downloaded ISO build before flashing it to a bootable device. 
           To verify on a Linux terminal, run:
         </p>
-        <div className="bg-black p-2 border border-neutral-900 text-neutral-300 text-xs font-mono select-all overflow-x-auto whitespace-nowrap">
+        <div className="bg-black p-2 border border-neutral-900 text-neutral-300 text-xs font-mono select-all overflow-x-auto code-block">
           sha256sum Dusky-Arch-Live-v4.0.iso
         </div>
       </div>

@@ -32,18 +32,18 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ data, setActiveTab }) 
           Environment Benchmarks:
         </h3>
         
-        <table className="plain-table">
+        <table className="plain-table responsive-table">
           <thead>
             <tr>
-              <th className="w-1/2">Parameter</th>
-              <th className="w-1/2">Configuration / Metric</th>
+              <th style={{width: "40%"}}>Parameter</th>
+              <th style={{width: "60%"}}>Configuration / Metric</th>
             </tr>
           </thead>
           <tbody>
             {overview.quickStats?.map((stat: QuickStat, idx: number) => (
               <tr key={idx}>
-                <td className="font-semibold text-neutral-300">{stat.label}</td>
-                <td className="text-neutral-400">{stat.value}</td>
+                <td data-label="Param" className="font-semibold text-neutral-300">{stat.label}</td>
+                <td data-label="Value" className="text-neutral-400">{stat.value}</td>
               </tr>
             ))}
           </tbody>
